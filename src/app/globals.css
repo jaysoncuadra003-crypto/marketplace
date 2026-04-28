@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--brand-gradient);
+    min-height: 100vh;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-primary {
+    @apply px-5 py-2.5 rounded-full font-semibold text-white transition-all duration-200;
+    background: var(--brand-gradient);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.45);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-outline {
+    @apply px-5 py-2.5 rounded-full font-semibold transition-all duration-200;
+    border: 2px solid #667eea;
+    color: #667eea;
+  }
+  .btn-outline:hover {
+    background: #667eea;
+    color: white;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border-2 border-gray-200 text-sm
+           transition-colors duration-200 outline-none;
+    font-family: var(--font-body), sans-serif;
+  }
+  .input-field:focus {
+    border-color: #667eea;
+  }
+
+  .badge-available {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full bg-green-100 text-green-700;
+  }
+  .badge-reserved {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full bg-yellow-100 text-yellow-700;
+  }
+  .badge-sold {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full bg-red-100 text-red-700;
+  }
+}
+
+/* Swipe card animations */
+@keyframes swipe-left {
+  to { transform: translateX(-150%) rotate(-20deg); opacity: 0; }
+}
+@keyframes swipe-right {
+  to { transform: translateX(150%) rotate(20deg); opacity: 0; }
+}
+
+.animate-swipe-left  { animation: swipe-left  0.3s ease forwards; }
+.animate-swipe-right { animation: swipe-right 0.3s ease forwards; }

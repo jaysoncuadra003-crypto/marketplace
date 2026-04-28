@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js Build Output
+.next/
+out/
+build/
+
+# Environment Variables (CRITICAL: DO NOT REMOVE THESE)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Vercel
+.vercel
+
+# Testing
+coverage/
+.nyc_output
+
+# OS Metadata (Common in Linux/Mac)
+.DS_Store
+Thumbs.db
+.directory
+
+# IDE Settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific
+.turbo
